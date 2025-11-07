@@ -1,0 +1,40 @@
+@import '../../../style/vars.less';
+@white: #ffff;
+
+.btn-button{
+  width: 2.5rem;
+  color: rgb(249, 9, 9);
+  font-size: 23px;
+}
+.audio-recorder-modal {
+  :global .ant-modal-content {
+    .ant-modal-body {
+      padding: 10px;
+      border-radius: 10px;
+      .audio-recorder-bar {
+        height: 60px;
+        border-radius: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: @primary-color;
+        .recorder__btn {
+          width: 40px;
+          flex-shrink: 0;
+          text-align: center;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .anticon {
+            color: @white;
+            font-size: 22px;
+          }
+        }
+        .recorder__middle {
+          flex: 1;
+          color: @white;
+        }
+      }
+    }
+  }
+}

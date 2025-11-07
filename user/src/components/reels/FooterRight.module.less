@@ -1,0 +1,181 @@
+.footer-right {
+  position: absolute;
+  bottom: 32%;
+  right: 22%;
+  margin: 1px;
+  z-index: 100;
+  color: #fff;
+  :global{
+    .sidebar-icon {
+      padding-top: 20px;
+    }
+  }
+
+  :global .sidebar-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    margin-top: 15px;
+
+     .avatar-status-reels {
+      padding-top: 20px;
+      margin-bottom: 40px;
+      height: 50px;
+      width: 50px;
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 2px solid #fff;
+
+         .ant-avatar {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+        }
+      }
+    }
+
+    .btn:hover {
+      cursor: pointer;
+    }
+
+    .anticon {
+      color: #fff;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .cmt-btn {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .avatar-status-reels {
+      margin-bottom: 15px;
+    }
+  }
+}
+
+
+
+
+.sidebar-icon .userprofile {
+  border-radius: 50%;
+  border: #fff 2px solid;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.sidebar-icon .useradd {
+  border-radius: 50%;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: -30px;
+  margin-bottom: 15px;
+}
+
+.sidebar-icon p {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.share-icon {
+  .ant-btn {
+    background: black;
+    border: none;
+  }
+}
+
+.share-btn-icon {
+  .btn-share {
+    position: relative;
+    background: #464747;
+    border: 0.1875em solid #111213;
+    border-radius: 50%;
+    height: 3em;
+    width: 3em;
+  }
+
+  .share-icon {
+    position: absolute;
+    translate: -47% -33%;
+  }
+}
+
+.comment-modal-tiktok-ui {
+  :global .ant-modal-content {
+
+    .ant-modal-body {
+      position: relative;
+      height: 500px;
+      padding: 0;
+      margin: 10px;
+    }
+
+    .cmt-list {
+      padding: 0 10px;
+      overflow: auto;
+      max-width: 100%;
+      width: 100%;
+      height: 430px;
+    }
+
+    #comment-form {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+    }
+  }
+
+  :global .ant-modal-close-x {
+    height: 20px !important;
+    width: 20px !important;
+    line-height: 20px !important;
+    display: none;
+  }
+}
+/* Mobile Styles */
+@media only screen and (max-width: 600px) {
+  .footer-right {
+    bottom: 25%;
+    right: 2%;
+    margin: 0;
+  }
+
+  .sidebar-icon {
+    margin-top: 10px;
+    padding-top: 10px;
+    .avatar-status-reels a {
+      width: 40px;
+      height: 40px;
+    }
+
+    .anticon {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .volume-icon {
+      height: 40px;
+      width: 40px;
+
+      .volume-icn {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}

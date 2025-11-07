@@ -1,0 +1,72 @@
+@import '../../../style/vars.less';
+
+.play-reels {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  transform: translate(-25px, -25px);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.video-inview {
+  width: 100%;
+  height: 100%;
+
+  :global .video-js {
+    height: 520px !important;
+  }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border: none;
+  background-color: #555; /* Background color for the progress bar */
+  border-radius: 5px;
+  overflow: hidden;
+  appearance: none; /* Remove default appearance */
+
+  &::-webkit-progress-bar {
+    background-color: #555; /* Fallback background color */
+  }
+
+  &::-webkit-progress-value {
+    background-color: #e52e71; /* Custom color for the progress indicator */
+    transition: width 0.2s ease-in-out; /* Smooth transition for progress */
+  }
+
+  &::-moz-progress-bar {
+    background-color: #e52e71; /* Custom color for Firefox */
+    transition: width 0.2s ease-in-out; /* Smooth transition for progress */
+  }
+
+  &::-ms-fill {
+    background-color: #e52e71; /* Custom color for IE */
+    border: none;
+  }
+
+  /* Optional: Add a box shadow to the progress bar */
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5) inset;
+}
+
+@media (max-width: @desktop-query) {
+  .video-inview {
+    :global .video-js {
+      height: 520px !important;
+    }
+  }
+}
+
+@media (max-width: @mobile-query) {
+  .video-inview {
+    :global .video-js {
+      height: 250px !important;
+    }
+  }
+}

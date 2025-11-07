@@ -1,0 +1,43 @@
+@import '../../../style/vars.less';
+
+.gift-card {
+  padding: 4px;
+  margin: 4px;
+  width: 15%;
+  display: grid;
+  max-width: 15%;
+  border-radius: 10px;
+  text-align: center;
+  justify-content: center;
+  background-color: @white-color;
+  transition: all 0.5 ease-in-out;
+  cursor: pointer;
+
+  .gift-infomation {
+    .gift-name {
+      color: @regular-text;
+      font-weight: 600;
+    }
+    
+    .gift-price {
+      color: @regular-text;
+      .currency-symbol {
+        color: @primary-color;
+      }
+    }
+  }
+
+  .btn {
+    display: none;
+    transition: all 0.5 ease-in-out;
+  }
+}
+
+.gift-card:hover {
+  box-shadow: 0 0 8px 2px lightgrey;
+  transform: scale(1.1);
+
+  .btn {
+    display: flex;
+  }
+}

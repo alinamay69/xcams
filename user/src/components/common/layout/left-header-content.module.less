@@ -1,0 +1,65 @@
+@import '../../../../style/vars.less';
+
+.left-header-content {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.registerButtonContainer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-left: auto;
+  width: auto;
+  padding: 0;
+
+
+  // Responsive styling
+  @media (max-width: @mobile-query) {
+    padding: 5px 0;
+  }
+
+  :global {
+
+    .btn-register-user,
+    .btn-register-performer {
+      margin: 0 10px;
+      min-width: 150px;
+      text-align: center;
+      border: #fff solid 1px;
+
+      @media (max-width: @mobile-query) {
+        min-width: auto;
+        margin: 0 5px;
+        font-size: 12px;
+        padding: 0 10px;
+      }
+    }
+  }
+}
+
+.cate-sub-menu-overlay {
+  width: 450px;
+
+  ul li {
+    width: 25%;
+
+    .ant-dropdown-menu-title-content {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    &:hover {
+      color: @white-color;
+      background-color: @primary-color;
+    }
+  }
+
+  @media (max-width: @mobile-query) {
+    width: 100%;
+  }
+}

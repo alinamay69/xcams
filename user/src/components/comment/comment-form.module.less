@@ -1,0 +1,51 @@
+@import '../../../style/vars.less';
+
+.comment-form {
+	display: flex;
+	justify-content: center;
+
+	.section-avatar {
+		height: 40px;
+		width: 40px;
+		padding: 2px;
+
+		img {
+			height: 100%;
+			width: 100%;
+		}
+	}
+
+	.section-comment {
+		width: 100%;
+		height: 40px;
+
+		textarea {
+			background-color: @light-grey;
+		}
+	}
+
+	.grp-emotions {
+		margin: 0 5px;
+		align-self: center;
+		[class~="anticon-smile"] {
+			cursor: pointer;
+			font-size: 32px;
+			&:hover {
+				color: @primary-color;
+			}
+		}
+
+		[class~="EmojiPickerReact"] {
+			display: none;
+		}
+	}
+
+	.section-btn {
+		height: 40px;
+
+		button {
+			height: 100%;
+			width: 100%;
+		}
+	}
+}

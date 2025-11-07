@@ -1,0 +1,27 @@
+@import '../../../style/vars.less';
+
+.cmt-item {
+	display: flex;
+	margin: 10px 0;
+
+	.creator-avatar {
+		margin: 10px;
+		width: 30px;
+		height: 30px;
+	}
+
+	.cmt-content {
+		width: 100%;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: @light-grey;
+		.cmt-user {
+			display: flex;
+			justify-content: space-between;
+		}
+
+		.cmt-text {
+			margin: 0;
+		}
+	}
+}

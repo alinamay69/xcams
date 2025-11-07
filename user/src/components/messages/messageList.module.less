@@ -1,0 +1,48 @@
+@import '../../../style/vars.less';
+
+.message-list {
+  height: 100%;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 0px;
+
+  .message-list-container {
+    padding: 10px;
+    overflow-y: auto;
+    // height: calc(100% - 55px);
+    height: 84%;
+
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .start-conversation {
+    text-align: center;
+    margin-top: 30%;
+    font-size: large;
+  }
+  :global .fee-warning{
+    padding: 0 10px;
+    height: 6%;
+
+  }
+}
+
+.message-list[class~=custom] {
+  height: 50vh;
+}
+
+.reel-video-popup {
+  :global .ant-modal {
+    width: 100% !important;
+
+    .ant-modal-content {
+      background-color: @black;
+
+      .ant-modal-body {
+        height: 700px;
+      }
+    }
+  }
+}

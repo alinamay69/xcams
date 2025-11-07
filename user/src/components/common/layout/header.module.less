@@ -1,0 +1,226 @@
+@import '../../../../style/vars.less';
+
+.header {
+  width: 100%;
+  padding: 0 24px;
+  box-shadow: @shadow-2;
+  position: fixed;
+  display: flex;
+  justify-content: space-between;
+  height: 72px;
+  z-index: @headerZIndex;
+  align-items: center;
+  background-color: @white-color;
+
+  :global .left-container {
+    display: flex;
+    align-items: center;
+
+    .ant-menu {
+      background-color: @primary-color;
+      border: none;
+      margin-left: 10px;
+
+      .ant-menu-item.ant-menu-item-disabled {
+        cursor: pointer !important;
+      }
+
+      .ant-menu-item,
+      .ant-menu-submenu {
+        border-bottom: none;
+        color: @white-color;
+        height: 65px;
+        line-height: 71px;
+        text-align: center;
+        font-size: 14px;
+
+        &:hover {
+          background-color: @secondary-color;
+        }
+
+        &::selection {
+          background-color: @secondary-color;
+        }
+
+        .ant-menu-submenu-title {
+          color: @white-color;
+        }
+
+        a {
+          color: @white-color  !important;
+
+          &::before {
+            bottom: 0;
+          }
+        }
+
+        @media (max-width: @tablet-query) {
+          padding: 0 12px;
+          svg {
+            font-size: 20px;
+          }
+        }
+
+        @media (max-width: @mobile-query) {
+          // padding: 0 8px;
+          svg {
+            font-size: 20px;
+          }
+          &:hover {
+            background-color: transparent;
+          }
+        }
+      }
+    }
+  }
+
+  .right-container {
+    display: flex;
+    align-items: center;
+
+    :global .btn-login {
+      margin-left: 20px;
+      margin-right: 10px;
+      color: @primary-color;
+    }
+
+    :global .search-icon {
+      display: none;
+
+      @media (max-width: @mobile-query) {
+        display: flex;
+        font-size: 20px;
+        color: @white-color;
+        width: 25px;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+
+        &.active {
+          background-color: @secondary-color;
+        }
+      }
+    }
+
+    :global .search-bar {
+      display: flex;
+      align-items: center;
+      transition: all 0.5s ease-in-out;
+
+      .ant-btn-primary {
+        color: @white-color;
+        background: @primary-color;
+        text-shadow: 0 -1px 0 rgb(0 0 0 / 12%);
+        box-shadow: 0 2px 0 rgb(0 0 0 / 5%);
+        border-color: @primary-color;
+
+        &:hover {
+          background-color: #ff2977;
+        }
+      }
+
+      @media (max-width: @mobile-query) {
+        position: absolute;
+        top: 50px;
+        left: 0;
+        height: 40px;
+        width: 100%;
+        background: @primary-color;
+        padding: 0 5px;
+        z-index: 1000;
+
+        &.hide {
+          left: -9999px;
+        }
+      }
+    }
+  }
+
+  :global .button {
+    cursor: pointer;
+    color: @white-color;
+    transition: @transition-ease-in;
+
+    &:hover {
+      color: @primary-color;
+      background-color: @hover-color;
+    }
+  }
+
+  :global .header-logo {
+
+    img {
+      height: 60px;
+      display: block;
+      @media (max-width: @mobile-query) {
+        height: 48px;
+      }
+    }
+
+  }
+
+  :global .btn-tokens {
+    margin: 0 10px;
+    color: @primary-color;
+  }
+}
+
+
+@media (max-width: @desktop-query) {
+  .header {
+    height: 50px;
+    width: 100%;
+    padding: 0 5px;
+
+    .btn-tokens {
+      font-size: 10px;
+      padding: 5px 10px;
+    }
+
+    :global .left-container {
+      .menu-left-header {
+        position: absolute;
+        background-color: #000;
+        top: 50px;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+
+        .ant-menu {
+          width: 100%;
+          margin-left: 0;
+          background-color: #000;
+        }
+
+        .ant-menu-item,
+        .ant-menu-submenu {
+          height: 35px;
+          line-height: 35px;
+          vertical-align: middle;
+        }
+      }
+    }
+
+    .header-logo {
+      margin-left: 0px;
+      height: 72px;
+      width: 120px;
+      display: flex;
+    }
+  }
+}
+
+#layoutHeader {
+  background-color: @primary-color;
+}
+
+.reel-container {
+  margin-right: 10px;
+  display: flex;
+  gap: 10px;
+
+  :global .anticon {
+    color: #fff;
+    font-size: 20px;
+  }
+}

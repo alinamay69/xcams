@@ -1,0 +1,135 @@
+@import '../../../style/vars.less';
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 60px;
+}
+
+
+.text {
+  width: 100%;
+}
+
+.text h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.text p {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.text span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.read-more {
+  margin-left: 10px;
+  color: @primary-color;
+  cursor: pointer;
+}
+
+.performer-info {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+
+  a {
+    >img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+
+      @media screen and (max-width: @tablet-screen) {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  :global .participant-model {
+    padding: 0 10px;
+    cursor: pointer;
+  }
+}
+
+.modal-par {
+  :global .ant-modal-content {
+    .ant-modal-body {
+      position: relative;
+      height: auto;
+      overflow: auto;
+      max-height: 500px;
+      padding: 10px;
+    }
+
+    .sub-btn {
+      position: absolute;
+      right: 0px;
+      top: 62px;
+    }
+  }
+
+  :global .ant-modal-close-x {
+    height: 20px !important;
+    width: 20px !important;
+    line-height: 20px !important;
+    display: none;
+  }
+
+  :global .ant-modal-header {
+    text-align: center;
+
+    .ant-modal-title {
+      font-weight: bold;
+      font-size: 18px;
+    }
+  }
+}
+
+.participant-card {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 10px;
+  align-items: center;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid @primary-color
+  }
+
+  .participant-info {
+    padding: 10px;
+    width: calc(100% - 100px);
+
+    h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      color: @primary-color;
+      text-transform: capitalize;
+    }
+
+    h5 {
+      font-size: 13px;
+      color: @primary-color;
+    }
+
+    :global .p-bio {
+      color: @dark-grey;
+    }
+  }
+}

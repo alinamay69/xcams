@@ -1,0 +1,88 @@
+@import '../../../style/vars.less';
+
+.conversation-list-item {
+  .conversation {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    line-height: 30px;
+    padding: 0 10px;
+    cursor: pointer;
+  
+    &:hover {
+      background-color: @light-pink;
+    }
+  }
+}
+
+.participant {
+  padding: 5px 10px;
+  background: @sub-background-container2;
+  border-radius: 5px;
+  color: @regular-text;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+
+  &:hover {
+    background: @light-pink;
+  }
+
+  .conversation-name {
+    max-width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    font-weight: 600;
+    color: @regular-text;
+  }
+
+  .icon-delete {
+    cursor: pointer;
+
+    .icon-close {
+      font-size: 16px;
+
+      &:hover {
+        color: @danger-color;
+      }
+    }
+  }
+}
+
+.conversation-list-item:hover {
+  background: @light-pink;
+  cursor: pointer;
+}
+
+.conversation-list-item[class~=active] {
+  background: @light-pink;
+  // pointer-events: none;
+}
+
+.last-message {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+  height: 20px;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-time {
+  font-size: 10px;
+  color: #888;
+  margin: 0;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 0;
+  left: 10px;
+}

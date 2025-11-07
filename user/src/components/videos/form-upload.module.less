@@ -1,0 +1,83 @@
+@import '../../../style/vars.less';
+
+
+.account-form {
+  :global .ant-form-item {
+    margin-bottom: 5px;
+
+    .ant-input {
+      height: 40px;
+      background-color: @light-blue;
+      padding: 5px 10px;
+      font-weight: 500;
+      font-size: 16px;
+      border: 0;
+      border-radius: 0.5em;
+      border: 1px solid transparent;
+    }
+
+    textarea.ant-input {
+      min-height: 100px;
+    }
+
+    .ant-picker {
+      min-height: 40px;
+    }
+
+    .ant-select-selector {
+      border-radius: 5px;
+      min-height: 40px;
+      font-size: 13px;
+      padding: 0 12px;
+
+    }
+
+    .ant-select-selection-item {
+      line-height: 3;
+      height: auto;
+    }
+
+    .ant-form-item-label {
+      padding: 0 5px;
+
+      label {
+        font-size: 10px;
+        height: auto;
+      }
+    }
+  }
+
+  :global .ant-form-item-control-input-content{
+    display: flex;
+    justify-content: center; 
+    gap: 10px;
+     align-items: center;               
+     margin-right: 10px;
+  
+    @media (max-width: 768px) {
+      flex-direction: row;  
+      width: 100%;         
+      align-items: center;
+    }
+  
+    .primary, .secondary {
+      min-width: 150px; 
+      width: 150px;
+
+    }
+  }
+
+  :global .ant-row {
+    display: block !important; 
+  }
+
+  :global .ant-form-item-explain {
+    text-align: center;
+    font-size: 10px;
+
+    .ant-form-item-explain-error {
+      color: #f04134;
+    }
+  }
+}
+

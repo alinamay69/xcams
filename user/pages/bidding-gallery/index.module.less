@@ -1,0 +1,21 @@
+@import '../../style/default.less';
+
+.photo-carousel-content {
+  width: 600px;
+  margin: auto;
+
+  @media (max-width: @mobile-query) {
+    width: auto;
+  }
+}
+.auction-container{
+  :global{
+    .title , .top-bidding , .info-item{
+      text-align: center;
+    }
+    .bidding-btn{
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

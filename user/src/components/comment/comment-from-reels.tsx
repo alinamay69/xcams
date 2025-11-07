@@ -1,0 +1,107 @@
+/* eslint-disable react/require-default-props */
+import {
+  SendOutlined, SmileOutlined
+} from '@ant-design/icons';
+// import { Emotions } from '@components/messages/emotions';
+import {
+  Button, Form, Input, message, Popover
+} from 'antd';
+import { FormInstance } from 'antd/lib/form';
+import Router from 'next/router';
+import { createRef, PureComponent } from 'react';
+import { IUser } from 'src/interfaces';
+import { ICreateComment } from 'src/interfaces/comment';
+
+import style from './commen-from-reels.module.less';
+
+interface IProps {
+  objectId: string;
+  objectType?: string;
+  onSubmit: Function;
+  creator: IUser;
+  requesting: boolean;
+  isReply?: boolean;
+}
+
+const { TextArea } = Input;
+
+export class CommentFormReels extends PureComponent<IProps> {
+  formRef: any;
+
+  state = {
+    text: ''
+  };
+
+  componentDidMount() {
+    if (!this.formRef) this.formRef = createRef();
+  }
+
+  onFinish(values: ICreateComment) {
+    const {
+      onSubmit: handleComment, objectId, objectType, creator
+    } = this.props;
+    const data = values;
+    if (!creator || !creator._id) {
+      message.error('Please login!');
+      return Router.push('/home');
+    }
+    if (!data.content) {
+      return message.error('Please add a comment!');
+    }
+    if (data.content.length > 150) {
+      return message.error('Comment is over 150 characters');
+    }
+    data.objectId = objectId;
+    data.objectType = objectType || 'video';
+    this.formRef.resetFields();
+    return handleComment(data);
+  }
+
+  async onEmojiClick(emoji) {
+    const { creator } = this.props;
+    if (!creator || !creator._id) return;
+    const { text } = this.state;
+    const instance = this.formRef as FormInstance;
+    instance.setFieldsValue({
+      content: `${instance.getFieldValue('content')} ${emoji} `
+    });
+    this.setState({ text: `${text} ${emoji} ` });
+  }
+
+  render() {
+    const {
+      creator, requesting, isReply, objectId
+    } = this.props;
+    if (!this.formRef) this.formRef = createRef();
+    return (
+      <Form
+        ref={(ref) => { this.formRef = ref; }}
+        className={style['comment-from-reels']}
+        onFinish={this.onFinish.bind(this)}
+        initialValues={{
+          content: ''
+        }}
+      >
+        <div className={style['comment-from-reels']}>
+          <div className="cmt-area">
+            <Form.Item
+              name="content"
+            >
+              <TextArea disabled={!creator || !creator._id} maxLength={150} showCount minLength={1} rows={!isReply ? 2 : 1} placeholder={!isReply ? 'Add a comment here' : 'Add a reply here'} />
+            </Form.Item>
+            {/* <Popover key={objectId} className="emotion-popover" content={<Emotions onEmojiClick={this.onEmojiClick.bind(this)} />} title={null} trigger="click">
+              <div className={style['reel-emotion']}>
+                <SmileOutlined />
+              </div>
+            </Popover> */}
+          </div>
+          <div className="sub-btn-reel">
+            <Button className={!isReply ? 'submit-btn' : ''} htmlType="submit" disabled={requesting}>
+              {!isReply ? <SendOutlined /> : 'Reply'}
+            </Button>
+          </div>
+        </div>
+      </Form>
+    );
+  }
+}
